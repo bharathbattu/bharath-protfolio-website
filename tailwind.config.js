@@ -1,0 +1,167 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+	darkMode: ['class'],
+	content: [
+		'./pages/**/*.{ts,tsx}',
+		'./components/**/*.{ts,tsx}',
+		'./app/**/*.{ts,tsx}',
+		'./src/**/*.{ts,tsx}',
+	],
+	theme: {
+		container: {
+			center: true,
+			padding: '2rem',
+			screens: {
+				'2xl': '1400px',
+			},
+		},
+		extend: {
+			colors: {
+				border: 'hsl(var(--border))',
+				input: 'hsl(var(--input))',
+				ring: 'hsl(var(--ring))',
+				background: 'hsl(var(--background))',
+				foreground: 'hsl(var(--foreground))',
+				// AI-Focused Professional Color System
+				primary: {
+					50: '#F0F9FF',
+					100: '#E0F2FE',
+					500: '#0066FF',
+					600: '#0052CC',
+					700: '#003D99',
+					900: '#1E3A8A',
+					DEFAULT: '#0066FF',
+					foreground: 'hsl(var(--primary-foreground))',
+				},
+				secondary: {
+					50: '#F0FDFA',
+					100: '#CCFBF1',
+					500: '#14B8A6',
+					600: '#0D9488',
+					700: '#0F766E',
+					900: '#134E4A',
+					DEFAULT: '#14B8A6',
+					foreground: 'hsl(var(--secondary-foreground))',
+				},
+				neutral: {
+					50: '#FAFAFA',
+					100: '#F5F5F5',
+					200: '#E5E5E5',
+					300: '#D4D4D4',
+					500: '#737373',
+					600: '#525252',
+					700: '#404040',
+					800: '#262626',
+					900: '#171717',
+					950: '#0A0A0A',
+				},
+				ai_ml: {
+					gradient_start: '#0066FF',
+					gradient_end: '#14B8A6',
+					accent_neural: '#6366F1',
+					data_viz: '#F59E0B',
+					success: '#10B981',
+					warning: '#F59E0B',
+				},
+				accent: {
+					DEFAULT: '#6366F1',
+					foreground: 'hsl(var(--accent-foreground))',
+				},
+				destructive: {
+					DEFAULT: 'hsl(var(--destructive))',
+					foreground: 'hsl(var(--destructive-foreground))',
+				},
+				muted: {
+					DEFAULT: 'hsl(var(--muted))',
+					foreground: 'hsl(var(--muted-foreground))',
+				},
+				popover: {
+					DEFAULT: 'hsl(var(--popover))',
+					foreground: 'hsl(var(--popover-foreground))',
+				},
+				card: {
+					DEFAULT: 'hsl(var(--card))',
+					foreground: 'hsl(var(--card-foreground))',
+				},
+			},
+			borderRadius: {
+				lg: 'var(--radius)',
+				md: 'calc(var(--radius) - 2px)',
+				sm: 'calc(var(--radius) - 4px)',
+				sm: '8px',
+				md: '12px',
+				lg: '16px',
+				xl: '20px',
+				full: '9999px',
+			},
+			spacing: {
+				xs: '4px',
+				sm: '8px',
+				md: '16px',
+				lg: '24px',
+				xl: '32px',
+				'2xl': '48px',
+				'3xl': '64px',
+				'4xl': '96px',
+				'5xl': '128px',
+				'6xl': '160px',
+			},
+			boxShadow: {
+				sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+				md: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+				lg: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+				xl: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+				'2xl': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+			},
+			keyframes: {
+				'accordion-down': {
+					from: { height: 0 },
+					to: { height: 'var(--radix-accordion-content-height)' },
+				},
+				'accordion-up': {
+					from: { height: 'var(--radix-accordion-content-height)' },
+					to: { height: 0 },
+				},
+				'fade-in-up': {
+					'0%': { opacity: '0', transform: 'translateY(20px)' },
+					'100%': { opacity: '1', transform: 'translateY(0)' },
+				},
+				'scroll-left': {
+					'0%': { transform: 'translateX(0)' },
+					'100%': { transform: 'translateX(-100%)' },
+				},
+				'gradient-shift': {
+					'0%': { backgroundPosition: '0% 50%' },
+					'50%': { backgroundPosition: '100% 50%' },
+					'100%': { backgroundPosition: '0% 50%' },
+				},
+			},
+			animation: {
+				'accordion-down': 'accordion-down 0.2s ease-out',
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'fade-in-up': 'fade-in-up 0.6s ease-out',
+				'scroll-left': 'scroll-left 20s linear infinite',
+				'gradient-shift': 'gradient-shift 3s ease infinite',
+				'bounce': 'bounce 1s infinite',
+			},
+			easing: {
+				ease_out: 'cubic-bezier(0.16, 1, 0.3, 1)',
+				ease_in_out: 'cubic-bezier(0.4, 0, 0.2, 1)',
+				ease_in: 'cubic-bezier(0.4, 0, 1, 1)',
+			},
+			fontFamily: {
+				sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+			},
+			fontSize: {
+				hero: 'clamp(48px, 8vw, 96px)',
+				title: 'clamp(32px, 5vw, 56px)',
+				subtitle: 'clamp(24px, 3vw, 40px)',
+				'body_large': '20px',
+				body: '16px',
+				small: '14px',
+				caption: '12px',
+			},
+		},
+	},
+	plugins: [require('tailwindcss-animate')],
+}
